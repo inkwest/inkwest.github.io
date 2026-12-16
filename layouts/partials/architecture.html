@@ -2,46 +2,47 @@
   <div class="max-w-5xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-10">Architecture</h2>
 
-    <div class="mb-12 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 p-8">
+    <div class="mb-12 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 p-6 md:p-8 overflow-x-auto">
       <pre class="mermaid flex justify-center">
----
-config:
-  themeVariables:
-    fontSize: 16px
----
-graph LR
-    A["React UI<br/>(Tailwind)"] <-->|WebSocket| B["FastAPI<br/>(async)"]
-    B --> C["Claude API"]
-    B --> D["Tool Executor"]
-    B --> E["PostgreSQL"]
-    D --> F["kubectl<br/>(read-only)"]
+flowchart LR
+    UI["Browser UI (React)"] &lt;--&gt;|WebSocket| Portal["FastAPI Portal (OIDC, Budgets, RAM Cred Broker)"]
+    Portal --&gt; DB["PostgreSQL"]
+    Portal --&gt; Sandbox["Per-conversation Sandbox (Claude Code / Bedrock loop / opencode)"]
+    Sandbox --&gt; Squid["Squid Egress Allowlist"]
+    Squid --&gt; Broker["LLM Broker (1-turn grant)"]
+    Squid --&gt; MCPProxy["MCP Proxy (allow / deny / ask 60s)"]
+    Broker --&gt; LLM["AWS Bedrock"]
+    MCPProxy --&gt; MCP["Configured MCP Servers"]
+    Squid --&gt; Stack["Kubernetes / GitLab / AWS"]
       </pre>
     </div>
 
-    <div class="mb-10">
-      <h3 class="text-lg font-semibold text-center mb-6">Tech Stack</h3>
+    <div class="mb-12">
+      <h3 class="text-lg font-semibold text-center mb-6">Agentic engines</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {{ range .Params.engines }}
+        <div class="p-5 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-semibold text-gray-900 dark:text-white">{{ .name }}</span>
+            <code class="text-xs font-mono px-2 py-0.5 rounded bg-brand-500/10 text-brand-700 dark:text-brand-400">{{ .id }}</code>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ .backend }}</p>
+          <p class="text-xs text-gray-400 dark:text-gray-500">{{ .models }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-center mb-6">Tech stack</h3>
       <div class="flex flex-wrap justify-center gap-3">
-        {{ $badges := slice "FastAPI" "React" "TypeScript" "PostgreSQL" "SQLAlchemy" "Docker" "Kubernetes" "Tailwind CSS" }}
+        {{ $badges := slice "FastAPI" "React" "TypeScript" "PostgreSQL" "SQLAlchemy" "Docker" "Squid" "Kubernetes" "MCP" "Tailwind CSS" }}
         {{ range $badges }}
         <span class="px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
           {{ . }}
         </span>
         {{ end }}
       </div>
-    </div>
-
-    <div>
-      <h3 class="text-lg font-semibold text-center mb-6">AI Providers</h3>
-      <div class="flex flex-wrap justify-center gap-3">
-        {{ range .Params.providers }}
-        <span class="px-3 py-1.5 text-sm rounded-full {{ if .tested }}bg-brand-500/10 border border-brand-500/20 dark:border-brand-500/30 text-brand-700 dark:text-brand-400{{ else }}bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400{{ end }}">
-          {{ .name }}
-          <span class="text-gray-400 dark:text-gray-500 ml-1">· {{ .note }}</span>
-          {{ if not .tested }}<span class="ml-1 text-xs text-amber-500 dark:text-amber-400" title="Implemented but not yet tested">*</span>{{ end }}
-        </span>
-        {{ end }}
-      </div>
-      <p class="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">* Implemented but not yet tested</p>
     </div>
   </div>
 </section>

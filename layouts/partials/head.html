@@ -1,10 +1,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Site.Title }} — {{ .Site.Params.tagline }}</title>
+<title>{{ .Site.Title }} | {{ .Site.Params.tagline }}</title>
 <meta name="description" content="{{ .Site.Params.description }}">
-<meta property="og:title" content="{{ .Site.Title }} — {{ .Site.Params.tagline }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Site.Title }} | {{ .Site.Params.tagline }}">
 <meta property="og:description" content="{{ .Site.Params.description }}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ .Site.BaseURL }}og-image.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Inkwest, secure infrastructure and code assistant">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Site.Title }} | {{ .Site.Params.tagline }}">
+<meta name="twitter:description" content="{{ .Site.Params.description }}">
+<meta name="twitter:image" content="{{ .Site.BaseURL }}og-image.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,24 +22,29 @@
 {{ with resources.Get "css/main.css" | css.TailwindCSS }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{ end }}
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-  document.querySelectorAll('.mermaid').forEach(function(el) {
-    el.setAttribute('data-original', el.innerHTML);
-  });
-  function initMermaid() {
-    var dark = document.documentElement.classList.contains('dark');
-    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', flowchart: { useMaxWidth: true } });
-    mermaid.run({ querySelector: '.mermaid' });
-  }
-  initMermaid();
-  document.getElementById('theme-toggle')?.addEventListener('click', function() {
-    setTimeout(function() {
-      document.querySelectorAll('.mermaid').forEach(function(el) {
-        el.removeAttribute('data-processed');
-        el.innerHTML = el.getAttribute('data-original');
-      });
-      initMermaid();
-    }, 50);
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"
+        integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2"
+        crossorigin="anonymous"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    if (!window.mermaid) return;
+    document.querySelectorAll('.mermaid').forEach(function(el) {
+      el.setAttribute('data-original', el.textContent);
+    });
+    function initMermaid() {
+      var dark = document.documentElement.classList.contains('dark');
+      window.mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', flowchart: { useMaxWidth: true } });
+      window.mermaid.run({ querySelector: '.mermaid' });
+    }
+    initMermaid();
+    document.getElementById('theme-toggle')?.addEventListener('click', function() {
+      setTimeout(function() {
+        document.querySelectorAll('.mermaid').forEach(function(el) {
+          el.removeAttribute('data-processed');
+          el.textContent = el.getAttribute('data-original');
+        });
+        initMermaid();
+      }, 50);
+    });
   });
 </script>

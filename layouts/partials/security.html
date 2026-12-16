@@ -1,0 +1,19 @@
+<section id="security" class="py-16 px-6 bg-gray-50 dark:bg-gray-900/30">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Security and isolation</h2>
+    <p class="text-center text-gray-500 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+      Inkwest keeps long-lived AWS Bedrock and proxied HTTP/SSE MCP credentials out of prompts and sandboxes, limits cloud connectors to short-lived RAM-only tokens, and gates outbound traffic and tool calls.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {{ range .Params.security_layers }}
+      <div class="p-6 rounded-xl bg-white dark:bg-gray-900/60 border border-gray-200 dark:border-gray-800">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <h3 class="font-semibold text-base text-gray-900 dark:text-white">{{ .title }}</h3>
+          <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-brand-500/10 dark:bg-brand-500/15 text-brand-700 dark:text-brand-400 border border-brand-500/20 shrink-0">{{ .badge }}</span>
+        </div>
+        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ .description }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

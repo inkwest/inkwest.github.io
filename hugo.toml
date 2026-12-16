@@ -3,18 +3,14 @@ languageCode = "en-us"
 title = "Inkwest"
 
 [params]
-  tagline = "AI-Powered Kubernetes Debugging"
-  subtitle = "Chat with an AI assistant that understands your clusters, executes read-only kubectl commands, and helps you debug issues in real time."
-  description = "Inkwest is an AI-powered Kubernetes debugging assistant with a chat interface backed by Claude that executes read-only kubectl commands."
+  tagline = "Sandboxed infrastructure investigation agent"
+  subtitle = "Trace issues across Kubernetes, GitLab, AWS, and MCP servers from one browser chat, with per-conversation sandboxes, live egress filtering, and server-side credential brokers."
+  description = "Open-source, sandboxed investigation assistant across Kubernetes, GitLab, AWS, and MCP servers with per-conversation egress allowlists, RAM-only credentials, one-turn LLM brokering, and Apache 2.0 licensing."
   repoURL = "https://github.com/inkwest/inkwest"
-  ctaText = "Discover"
-  ctaLink = "#features"
-  [[params.demoVideos]]
-    title = "First Debug"
-    url = "https://www.youtube.com/embed/RVKJkGSeKZg"
-  [[params.demoVideos]]
-    title = "Admin Overview"
-    url = "https://www.youtube.com/embed/hce-Bpcj1HM"
+  licenseName = "Apache 2.0"
+  licenseURL = "https://github.com/inkwest/inkwest/blob/main/LICENSE"
+  demoEmbedURL = "https://www.youtube-nocookie.com/embed/VRv9MpgL7wQ"
+  demoWatchURL = "https://youtu.be/VRv9MpgL7wQ"
 
 [markup]
   [markup.highlight]

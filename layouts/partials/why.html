@@ -1,14 +1,23 @@
 <section id="why" class="py-16 px-6 bg-gray-50 dark:bg-gray-900/30">
-  <div class="max-w-4xl mx-auto">
+  <div class="max-w-5xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Why Inkwest?</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="flex items-start gap-3">
+        <svg class="w-6 h-6 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+        </svg>
+        <div>
+          <h3 class="font-semibold text-lg mb-1">One thread across your stack</h3>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">Production issues rarely stay inside Kubernetes. One chat traces a crash-looping pod to the GitLab commit that changed its config and the AWS resource behind it.</p>
+        </div>
+      </div>
       <div class="flex items-start gap-3">
         <svg class="w-6 h-6 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
         <div>
-          <h3 class="font-semibold text-lg mb-1">Zero setup for developers</h3>
-          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">No VPN, no kubeconfig, no kubectl install, no MCP server. Developers open a browser and start debugging — the infrastructure team handles connectivity once.</p>
+          <h3 class="font-semibold text-lg mb-1">Zero local setup</h3>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">No VPN, kubeconfig files, AWS profiles, or local MCP servers on developer laptops. Infrastructure teams configure connectivity once; developers open a browser.</p>
         </div>
       </div>
       <div class="flex items-start gap-3">
@@ -16,17 +25,8 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
         </svg>
         <div>
-          <h3 class="font-semibold text-lg mb-1">Tighter permissions</h3>
-          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">Stop handing out broad cluster access "just in case". Inkwest acts as a controlled read-only proxy — access is scoped through OIDC and role mappings, not kubeconfigs.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-3">
-        <svg class="w-6 h-6 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-        </svg>
-        <div>
-          <h3 class="font-semibold text-lg mb-1">Single-user or team</h3>
-          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">Run locally in dev mode with auto-login for personal use, or deploy with OIDC for your entire team. Same tool, same experience.</p>
+          <h3 class="font-semibold text-lg mb-1">Fenced by design</h3>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">Every conversation runs in its own sandbox with egress filtering, RAM-only credentials, and OIDC role mappings. Run locally in single-user dev mode or deploy for a full team.</p>
         </div>
       </div>
     </div>
